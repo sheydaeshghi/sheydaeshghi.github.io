@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheyda Eshghi — Interdisciplinary Artist</title>
+<style>
+  :root{
+    --bg:#0f0c0b;
+    --fg:#ececeb;
+    --muted:#84796f;
+    --line:#241f1c;
+    --accent:#ff4327;
+    --mono:"Courier New",Courier,monospace;
+    --maxw:1200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{
+    background:transparent;
+    color:var(--fg);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:.01em;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus{outline:none}
+  a:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+  ::selection{background:var(--accent);color:#000}
+
+  /* ---------- BACKGROUND VIDEO ---------- */
+  #bg-video{
+    position:fixed;top:0;left:0;width:100vw;height:100vh;
+    object-fit:cover;z-index:-2;
+    opacity:.25;               /* more visible than before */
+    pointer-events:none;
+  }
+  /* dark veil so text stays readable over the video */
+  #bg-veil{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(120% 120% at 50% 0%, rgba(15,10,9,.3), rgba(12,8,8,.6));
+  }
+  /* faint film-grain layer, sits above the video/veil, under content */
+  #grain{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:180px 180px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 28px;
+    mix-blend-mode:difference;
+  }
+  nav .brand{font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-size:14px}
+  nav .links{display:flex;gap:26px;font-size:14px}
+  nav .links a{position:relative;color:var(--muted);transition:color .2s}
+  nav .links a:hover{color:var(--fg)}
+  @media(max-width:640px){
+    nav .links{gap:16px;font-size:12px}
+    nav{padding:14px 18px}
+  }
+
+  section{padding:0 28px}
+  @media(max-width:640px){section{padding:0 18px}}
+  .wrap{max-width:var(--maxw);margin:0 auto}
+
+  /* ---------- HERO ---------- */
+  #home{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+    padding-bottom:6vh;position:relative;
+  }
+  .hero-meta{
+    display:flex;justify-content:space-between;font-size:13px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:24px;
+    
+  }
+  .hero-name{
+    font-size:clamp(2.6rem,10vw,8.5rem);
+    line-height:1;font-weight:600;letter-spacing:-.01em;
+  }
+  .hero-name .line{
+    display:flex;justify-content:space-between;width:100%;
+  }
+  .hero-name .line span{display:inline-block}
+  .hero-sub{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-top:24px;flex-wrap:wrap;gap:12px;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  .hero-sub .role{font-size:15px;color:var(--muted)}
+  .scroll-cue{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+  /* ---------- SELECTED WORKS (marquee-ish grid) ---------- */
+  #works{padding-top:14vh;padding-bottom:14vh}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:40px;
+  }
+  .section-head h2{font-size:14px;text-transform:uppercase;letter-spacing:.1em;font-weight:500}
+  .section-head span{font-size:13px;color:var(--muted)}
+  /* collage: two flex columns so gaps stay exactly equal everywhere */
+  .works-grid{
+    display:flex;
+    gap:22px;
+    align-items:flex-start;
+  }
+  .works-col{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    min-width:0;
+  }
+  .works-col.left{flex:7}
+  .works-col.right{flex:5}
+  .work{
+    position:relative;overflow:visible;
+  }
+  .work .frame{
+    position:relative;overflow:hidden;width:100%;height:100%;
+    background:#151210;border:1px solid var(--line);
+    transition:border-color .4s ease;
+  }
+  .work:hover .frame{border-color:var(--accent)}
+  /* top-left — large landscape */
+  .work.w1{aspect-ratio:16/11}
+  /* top-right — landscape */
+  .work.w2{aspect-ratio:16/9}
+  /* bottom-left — landscape screen */
+  .work.w3{aspect-ratio:16/9}
+  /* bottom-right — portrait */
+  .work.w4{aspect-ratio:3/4}
+  .work.w4 .frame{box-shadow:0 20px 50px rgba(0,0,0,.4)}
+
+  .work img{width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s ease}
+  .work:hover img{transform:scale(1.04)}
+  .work .cap{
+    position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--fg);
+    background:rgba(0,0,0,.5);padding:3px 8px;backdrop-filter:blur(4px);z-index:2;
+  }
+  .work .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:13px;letter-spacing:.05em}
+  @media(max-width:760px){
+    .works-grid{flex-direction:column;gap:26px}
+    .works-col{gap:26px}
+    .works-col.left,.works-col.right{flex:1}
+    .work.w1,.work.w2,.work.w3{aspect-ratio:16/11}
+    .work.w4{aspect-ratio:3/4}
+  }
+
+  /* ---------- PROJECTS INDEX ---------- */
+  #projects{padding-top:10vh;padding-bottom:12vh}
+  .year-block{margin-bottom:48px}
+  .year-block h3{
+    font-size:13px;color:var(--muted);letter-spacing:.1em;margin-bottom:8px;
+    text-transform:uppercase;
+  }
+  .proj{
+    display:grid;grid-template-columns:52px 1fr auto;align-items:baseline;
+    gap:18px;padding:16px 0;border-top:1px solid var(--line);
+    transition:padding-left .3s ease,color .3s ease;
+  }
+  .proj:hover{padding-left:14px}
+  .proj .num{font-size:13px;color:var(--muted)}
+  .proj .title{font-size:clamp(1.1rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.01em}
+  .proj:hover .title{color:var(--accent)}
+  .proj .tag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+  /* ---------- ABOUT ---------- */
+  #about{padding-top:12vh;padding-bottom:12vh;border-top:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:auto 0.9fr 1.4fr;gap:50px;align-items:start}
+  .about-grid .label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .about-portrait{background:#151210;border:1px solid var(--line);overflow:hidden;aspect-ratio:3/4;width:100%}
+  .about-portrait img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .about-portrait:hover img{transform:scale(1.03)}
+  .about-portrait .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.05em}
+  .about-grid p{font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.45;font-weight:300}
+  .about-grid p + p{margin-top:22px}
+  .about-cta{margin-top:30px;display:inline-block;font-size:14px;border-bottom:1px solid var(--fg);padding-bottom:2px}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:24px}.about-portrait{max-width:320px}}
+
+  /* ---------- CV ---------- */
+  #cv{padding-top:10vh;padding-bottom:10vh}
+  .cv-grid{display:grid;grid-template-columns:200px 1fr;gap:30px;padding:26px 0;border-top:1px solid var(--line)}
+  .cv-grid h4{font-size:14px;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+  .cv-grid ul{list-style:none;font-size:14px;color:var(--fg)}
+  .cv-grid li{padding:6px 0;color:#bcbcba;display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline}
+  .cv-grid li span{color:var(--muted)}
+  .cv-grid li .sub{display:block;color:var(--muted);opacity:.75;font-size:13px;margin-top:2px}
+  @media(max-width:640px){.cv-grid li{grid-template-columns:1fr;gap:0}.cv-grid li span{display:block;margin-bottom:2px}}
+  @media(max-width:640px){.cv-grid{grid-template-columns:1fr;gap:10px}}
+
+  /* ---------- WRITINGS ---------- */
+  #writings{padding-top:10vh;padding-bottom:10vh;border-top:1px solid var(--line)}
+  .write{
+    display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;
+    padding:18px 0;border-top:1px solid var(--line);transition:padding-left .3s;
+  }
+  .write:hover{padding-left:12px}
+  .write .wt{font-size:clamp(1rem,2vw,1.4rem);font-weight:400}
+  .write:hover .wt{color:var(--accent)}
+  .write .wd{font-size:12px;color:var(--muted)}
+
+  /* ---------- CONTACT ---------- */
+  #contact{padding-top:12vh;padding-bottom:8vh;border-top:1px solid var(--line)}
+  .contact-mail{
+    font-size:clamp(1.6rem,6vw,4.5rem);font-weight:600;letter-spacing:-.02em;
+    display:inline-block;line-height:1.05;
+  }
+  .contact-mail:hover{color:var(--accent)}
+  .copy-mail{
+    display:block;margin-top:14px;font-family:var(--mono);font-size:12px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    background:none;border:1px solid var(--line);padding:8px 14px;cursor:pointer;
+    transition:color .2s,border-color .2s;
+  }
+  .copy-mail:hover{color:var(--accent);border-color:var(--accent)}
+  .socials{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;font-size:14px}
+  .socials a{color:var(--muted);transition:color .2s}
+  .socials a:hover{color:var(--fg)}
+  .socials a .n{color:var(--fg);margin-right:6px;font-size:12px}
+  footer{
+    display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
+    padding:40px 28px;text-transform:uppercase;letter-spacing:.06em;flex-wrap:wrap;gap:10px;
+    
+  }
+
+  nav{transition:transform .35s ease,background-color .35s ease,backdrop-filter .35s ease}
+  nav.scrolled{
+    mix-blend-mode:normal;
+    background:rgba(12,12,13,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.hidden{transform:translateY(-110%)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- Background video: loops, muted, faint. Uses best.mp4 in the same folder. -->
+<video id="bg-video" autoplay muted loop playsinline poster="">
+  <source src="Main%20Page/best.mp4" type="video/mp4">
+</video>
+<div id="bg-veil"></div>
+<div id="grain"></div>
+
+<nav>
+  <a href="#home" class="brand">Sheyda Eshghi</a>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="wrap">
+    <div class="hero-meta">
+      <span>Interdisciplinary Artist</span>
+      <span>Based in — Zürich</span>
+    </div>
+    <h1 class="hero-name">
+      <span class="line"><span>S</span><span>H</span><span>E</span><span>Y</span><span>D</span><span>A</span></span>
+      <span class="line"><span>E</span><span>S</span><span>H</span><span>G</span><span>H</span><span>I</span></span>
+    </h1>
+    <div class="hero-sub">
+      <span class="role">Moving image · Installation</span>
+      <span class="scroll-cue">Scroll ↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED WORKS -->
+<section id="works">
+  <div class="wrap">
+    <div class="works-grid">
+      <!-- Inside each .frame: replace the .ph div with <img src="your-image.jpg" alt="..."> -->
+      <div class="works-col left">
+        <a href="patrol.html" class="work w1 reveal"><div class="frame"><img src="Main%20Page/Homepage1.jpg" alt="Patrol"></div><div class="cap" dir="auto">Patrol</div></a>
+        <a href="cold-sweat.html" class="work w3 reveal"><div class="frame"><img src="Main%20Page/Homepage3.png" alt="Cold Sweat"></div><div class="cap" dir="auto">Cold Sweat</div></a>
+      </div>
+      <div class="works-col right">
+        <a href="raha.html" class="work w2 reveal"><div class="frame"><img src="Main%20Page/Homepage2.png" alt="رها"></div><div class="cap" dir="ltr"><bdi lang="fa">رها</bdi></div></a>
+        <a href="muted-echoes.html" class="work w4 reveal"><div class="frame"><img src="Main%20Page/Homepage4.jpg" alt="Muted Echoes"></div><div class="cap" dir="auto">Muted Echoes</div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS INDEX -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Selected Projects</h2>
+    </div>
+
+    <div class="year-block reveal">
+      <h3>2026</h3>
+      <a class="proj" href="patrol.html"><span class="num">01</span><span class="title">Patrol</span></a>
+      <a class="proj" href="cold-sweat.html"><span class="num">02</span><span class="title">Cold Sweat</span></a>
+      <a class="proj" href="raha.html"><span class="num">03</span><span class="title" dir="ltr">Raha&nbsp;|&nbsp;<bdi lang="fa">رها</bdi></span></a>
+      <a class="proj" href="tehran.html"><span class="num">04</span><span class="title">Tehran</span></a>
+    </div>
+
+    <div class="year-block reveal">
+      <h3>2025</h3>
+      <a class="proj" href="it-used-to-be-more-than-just-ruins.html"><span class="num">05</span><span class="title">It used to be more than just ruins, don&rsquo;t forget that</span></a>
+      <a class="proj" href="the-stain.html"><span class="num">06</span><span class="title">The Stain</span></a>
+    </div>
+
+    <div class="year-block reveal">
+      <h3>2024</h3>
+      <a class="proj" href="muted-echoes.html"><span class="num">07</span><span class="title">Muted Echoes</span></a>
+      <a class="proj" href="im-not-gonna-have-nightmares-about-this.html"><span class="num">08</span><span class="title">I&rsquo;m not gonna have nightmares about this.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid reveal">
+    <div class="label">About</div>
+    <div class="about-portrait">
+      <img src="Main%20Page/portrait.jpg" alt="Sheyda Eshghi">
+    </div>
+    <div>
+      <p>Sheyda Eshghi (b. 2002) is an Iranian artist based in Zurich, mainly working with animation, video, and installation. Her practice draws on personal and collective memory. It explores space as an emotional landscape shaped by belonging, nostalgia, and loss.</p>
+      <p>She is currently completing an MA in Fine Arts at the Zurich University of the Arts (ZHdK). And she holds a BA in Architecture from the University of Tehran.</p>
+      <a class="about-cta" href="#cv">Full CV ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>Curriculum Vitae</h2></div>
+
+    <div class="cv-grid reveal">
+      <h4>Education</h4>
+      <ul>
+        <li><span>2025—</span><div>Zurich University of the Arts (ZHdK), Zurich<span class="sub">MA Fine Arts, Minor in Art Production and Handling</span></div></li>
+        <li><span>2026</span><div>AA Visiting School, Zurich<span class="sub">Exhibiting Architecture</span></div></li>
+        <li><span>2026</span><div>Salzburg International Summer Academy of Fine Arts, Salzburg<span class="sub">Archival Speculations: Artistic Research and Transmedia Practice</span></div></li>
+        <li><span>2023—24</span><div>Zurich University of the Arts (ZHdK), Zurich<span class="sub">Mentored Project Development in Fine Arts</span></div></li>
+        <li><span>2020—25</span><div>University of Tehran, Tehran<span class="sub">BA Architecture</span></div></li>
+      </ul>
+    </div>
+
+    <div class="cv-grid reveal">
+      <h4>Exhibitions</h4>
+      <ul>
+        <li><span>2026</span>Summer Academy Open Studios, Fortress Hohensalzburg, Salzburg</li>
+        <li><span>2026</span>TV Night Video Art Exhibition, Basel</li>
+        <li><span>2025</span>Asiagraph CG Art, National Taiwan University of Arts, Taipei</li>
+        <li><span>2024</span>Bridge to the Castle, RUF Wien, Vienna</li>
+        <li><span>2022</span>Empathizing, Boris Georgiev City Art Gallery and Museum, Varna</li>
+        <li><span>2022</span>IAAF, IAAF Istanbul, Istanbul</li>
+        <li><span>2022</span>Pinelo, Pinelo Art Gallery, Istanbul</li>
+        <li><span>2019</span>Bekran, Loft Project Etagi, Saint Petersburg</li>
+      </ul>
+    </div>
+
+    <div class="cv-grid reveal">
+      <h4>Work Experience</h4>
+      <ul>
+        <li><span>2025—26</span><div>EPFL Sustainable Innovation Challenge, Lausanne<span class="sub">Head of Graphic Design</span></div></li>
+        <li><span>2023</span><div>Poly, San Francisco (remote)<span class="sub">3D Artist / Concept Artist</span></div></li>
+        <li><span>2022—23</span><div>Metaverse Crowdsource, Palo Alto (remote)<span class="sub">3D Artist / Concept Artist</span></div></li>
+        <li><span>2022</span><div>German ITC, Tehran (remote)<span class="sub">3D Designer</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>Contact</h2></div>
+    <a class="contact-mail reveal" id="mail-link" href="mailto:sheydaeshqii@gmail.com">sheydaeshqii@gmail.com</a>
+    <button class="copy-mail reveal" id="copy-mail" type="button">Copy address</button>
+  </div>
+</section>
+
+<footer>
+  <span>Sheyda Eshghi</span>
+  <span>Zürich, Switzerland</span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // hide the header on scroll down, reveal on scroll up
+  (function(){
+    const n=document.querySelector('nav');
+    if(!n) return;
+    let last=window.scrollY;
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY;
+      n.classList.toggle('scrolled', y>10);
+      if(y>last && y>140) n.classList.add('hidden');
+      else n.classList.remove('hidden');
+      last=y;
+    },{passive:true});
+  })();
+
+  // fallback for visitors with no mail app configured
+  (function(){
+    const b=document.getElementById('copy-mail');
+    const a=document.getElementById('mail-link');
+    if(!b||!a) return;
+    b.addEventListener('click',async()=>{
+      try{ await navigator.clipboard.writeText(a.textContent.trim());
+           b.textContent='Copied'; }
+      catch(e){ b.textContent=a.textContent.trim(); }
+      setTimeout(()=>{b.textContent='Copy address';},2000);
+    });
+  })();
+</script>
+</body>
+</html>

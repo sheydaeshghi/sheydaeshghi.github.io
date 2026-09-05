@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cold Sweat — Sheyda Eshghi</title>
+<style>
+  :root{
+    --bg:#0c0c0d;--fg:#ececeb;--muted:#7a7a78;--line:#232324;--accent:#e2492e;
+    --mono:"Courier New",Courier,monospace;
+    --maxw:1200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;letter-spacing:.01em}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#000}
+
+  #grain{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:180px 180px;
+  }
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+    align-items:center;padding:18px 28px;mix-blend-mode:difference}
+  nav .brand{font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-size:14px}
+  nav .back{font-size:14px;color:var(--muted)}
+  nav .back:hover{color:var(--fg)}
+  @media(max-width:640px){nav{padding:14px 18px}}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  @media(max-width:640px){.wrap{padding:0 18px}}
+
+  /* ---------- HEADER ---------- */
+  header.proj-head{padding-top:22vh;padding-bottom:6vh}
+  .proj-meta{display:flex;gap:22px;font-size:13px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:22px;font-family:var(--mono)}
+  h1.proj-title{font-size:clamp(2.2rem,7vw,5rem);line-height:1;font-weight:700;
+    letter-spacing:-.02em}
+  .proj-lead + .proj-lead{margin-top:18px}
+  .proj-lead{margin-top:26px;max-width:720px;font-size:clamp(1.1rem,2vw,1.4rem);
+    font-weight:300;line-height:1.5;color:#cfcfcd}
+
+  /* ---------- INFO ROW ---------- */
+  .info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:22px 0;margin-bottom:8vh}
+  .info-row .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-family:var(--mono)}
+  .info-row .v{font-size:15px}
+  @media(max-width:640px){.info-row{grid-template-columns:1fr 1fr;gap:18px}}
+  .info-row{margin-top:2vh}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{display:flex;flex-direction:column;gap:26px;padding-bottom:10vh}
+  .media{position:relative;overflow:hidden;background:#151517;border:1px solid var(--line);width:100%}
+  .media img,.media video{width:100%;height:auto;display:block}
+  .media .ph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:13px;letter-spacing:.05em}
+  .media .ph.tall{aspect-ratio:3/4}
+  /* two-up row */
+  .media-row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:640px){.media-row{grid-template-columns:1fr}}
+  .sound-btn{
+    position:absolute;right:12px;bottom:12px;z-index:3;
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--fg);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);
+    padding:6px 12px;cursor:pointer;backdrop-filter:blur(4px);transition:color .2s,border-color .2s;
+  }
+  .sound-btn:hover{color:var(--accent);border-color:var(--accent)}
+  .cap{font-size:12px;color:var(--muted);margin-top:-16px;font-family:var(--mono)}
+
+  /* ---------- TEXT BLOCK ---------- */
+  .proj-text{max-width:720px;padding-bottom:12vh}
+  .proj-text h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--muted);margin-bottom:18px;font-family:var(--mono)}
+  .proj-text p{font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.65;color:#cfcfcd}
+  .proj-text p + p{margin-top:18px}
+
+  /* ---------- NEXT / FOOTER ---------- */
+  .next{border-top:1px solid var(--line);padding:6vh 0;display:flex;
+    justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .next a{font-size:clamp(1.2rem,3vw,2rem);font-weight:500}
+  .next a:hover{color:var(--accent)}
+  .next .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono)}
+  footer{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
+    padding:40px 28px;text-transform:uppercase;letter-spacing:.06em;flex-wrap:wrap;gap:10px;font-family:var(--mono)}
+
+  nav{transition:transform .35s ease,background-color .35s ease,backdrop-filter .35s ease}
+  nav.scrolled{
+    mix-blend-mode:normal;
+    background:rgba(12,12,13,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.hidden{transform:translateY(-110%)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div id="grain"></div>
+
+<nav>
+  <a href="index.html" class="brand">Sheyda Eshghi</a>
+  <a href="index.html#projects" class="back">← All Projects</a>
+</nav>
+
+<!-- ===== HEADER: title + date + short lead ===== -->
+<header class="proj-head">
+  <div class="wrap">
+    <div class="proj-meta">
+      <span>2026</span>
+      <span>Animated Collage</span>
+    </div>
+    <h1 class="proj-title">Cold Sweat</h1>
+    <p class="proj-lead">The footage is from Tehran, Enghelab Square, the area I used to live in. Some of it I shot. Some of it I found online.</p>
+    <p class="proj-lead">Spaces are emotional landscapes. When the ground goes unsteady and your chair is pulled out from under, it bleeds into everything. Your surroundings collapse into each other, and still you have to keep moving. There is no arrival. Transit is the only home left.</p>
+  </div>
+</header>
+
+<!-- ===== INFO STRIP ===== -->
+<div class="wrap">
+  <div class="info-row reveal">
+    <div><div class="v">2026</div></div>
+    <div><div class="v">Animated Collage</div></div>
+    <div><div class="v">2 min 35 s (looped)</div></div>
+  </div>
+</div>
+
+<!-- ===== GALLERY ===== -->
+<div class="wrap">
+  <div class="gallery">
+
+    <div class="media reveal">
+      <video id="cs-video" src="Cold%20Sweat/Cold%20Sweat.mp4" autoplay loop muted playsinline preload="auto"></video>
+      <button class="sound-btn" id="cs-sound" type="button" aria-label="Unmute video">Sound&nbsp;on</button>
+    </div>
+
+    <div class="media reveal"><img src="Cold%20Sweat/1.png" alt="Cold Sweat"></div>
+
+    <div class="media reveal"><img src="Cold%20Sweat/2.png" alt="Cold Sweat"></div>
+
+    <div class="media reveal"><img src="Cold%20Sweat/3.jpg" alt="Cold Sweat"></div>
+
+  </div>
+</div>
+
+<!-- ===== NEXT PROJECT ===== -->
+<div class="wrap">
+  <div class="next reveal">
+    <span class="lbl">Next Project</span>
+    <a href="raha.html">Raha →</a>
+  </div>
+</div>
+
+<footer>
+  <span>Sheyda Eshghi</span>
+  <span>Zürich, Switzerland</span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // sound toggle for the looping video
+  const v=document.getElementById('cs-video'), b=document.getElementById('cs-sound');
+  if(v&&b){
+    b.addEventListener('click',()=>{
+      v.muted=!v.muted;
+      b.textContent=v.muted?'Sound on':'Sound off';
+      b.setAttribute('aria-label',v.muted?'Unmute video':'Mute video');
+      if(!v.muted) v.play();
+    });
+  }
+
+  // hide the header on scroll down, reveal on scroll up
+  (function(){
+    const n=document.querySelector('nav');
+    if(!n) return;
+    let last=window.scrollY;
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY;
+      n.classList.toggle('scrolled', y>10);
+      if(y>last && y>140) n.classList.add('hidden');
+      else n.classList.remove('hidden');
+      last=y;
+    },{passive:true});
+  })();
+</script>
+</body>
+</html>
