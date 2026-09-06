@@ -196,6 +196,28 @@
   @media(max-width:640px){.cv-grid li{grid-template-columns:1fr;gap:0}.cv-grid li span{display:block;margin-bottom:2px}}
   @media(max-width:640px){.cv-grid{grid-template-columns:1fr;gap:10px}}
 
+  /* ---------- MOBILE TYPE ---------- */
+  @media(max-width:640px){
+    .hero-meta{
+      flex-direction:column;align-items:flex-start;gap:4px;
+      font-size:11px;letter-spacing:.06em;margin-bottom:18px;
+    }
+    .hero-name{font-size:clamp(2rem,13vw,3.4rem);letter-spacing:0}
+    .hero-sub{margin-top:18px;padding-top:14px}
+    .hero-sub .role{font-size:13px}
+    .scroll-cue{font-size:11px}
+    .work .cap{font-size:11px}
+    .proj{grid-template-columns:34px 1fr;gap:10px;padding:13px 0}
+    .proj .title{font-size:1.05rem;line-height:1.25}
+    .proj .num{font-size:11px}
+    .year-block h3{font-size:12px}
+    .about-text p{font-size:1rem;line-height:1.6}
+    .cv-grid li{font-size:14px}
+    .cv-grid li .sub{font-size:12px}
+    .contact-mail{font-size:clamp(1.1rem,6vw,1.6rem);word-break:break-all}
+    footer{font-size:10px;letter-spacing:.04em}
+  }
+
   /* ---------- WRITINGS ---------- */
   #writings{padding-top:10vh;padding-bottom:10vh;border-top:1px solid var(--line)}
   .write{

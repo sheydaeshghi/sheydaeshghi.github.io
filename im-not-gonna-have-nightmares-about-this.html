@@ -90,6 +90,21 @@
     border-bottom:1px solid var(--line);
   }
   nav.hidden{transform:translateY(-110%)}
+
+  /* ---------- MOBILE TYPE ---------- */
+  @media(max-width:640px){
+    .proj-meta{gap:12px;font-size:11px;letter-spacing:.06em;margin-bottom:16px;flex-wrap:wrap}
+    h1.proj-title{font-size:clamp(1.7rem,8.5vw,2.6rem);line-height:1.05;letter-spacing:-.01em}
+    .proj-lead{font-size:1rem;line-height:1.55;margin-top:20px}
+    .proj-lead + .proj-lead{margin-top:14px}
+    .info-row{grid-template-columns:1fr;gap:14px;padding:18px 0;margin-bottom:5vh}
+    .info-row .v{font-size:14px}
+    header.proj-head{padding-top:17vh;padding-bottom:4vh}
+    .next a{font-size:1.1rem;line-height:1.3}
+    .next .lbl{font-size:11px}
+    .sound-btn{font-size:11px;padding:5px 10px;right:8px;bottom:8px}
+    footer{font-size:10px;letter-spacing:.04em}
+  }
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
   .reveal.in{opacity:1;transform:none}
 </style>
