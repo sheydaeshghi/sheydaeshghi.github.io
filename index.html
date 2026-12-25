@@ -105,6 +105,12 @@
   .section-head h2{font-size:14px;text-transform:uppercase;letter-spacing:.1em;font-weight:500}
   .section-head span{font-size:13px;color:var(--muted)}
   /* collage: two flex columns so gaps stay exactly equal everywhere */
+  /* opening pair: widths follow each photo's proportions, so heights match and nothing is cropped */
+  .works-top{display:flex;gap:22px;align-items:flex-start;margin-bottom:22px}
+  .work.t1{flex:1.534 1 0;min-width:0}
+  .work.t1 .frame{aspect-ratio:8160/5318}
+  .work.t2{flex:1.552 1 0;min-width:0}
+  .work.t2 .frame{aspect-ratio:2576/1660}
   .works-grid{
     display:flex;
     gap:22px;
@@ -122,36 +128,48 @@
     position:relative;overflow:visible;
   }
   .work .frame{
-    position:relative;overflow:hidden;width:100%;height:100%;
+    position:relative;overflow:hidden;width:100%;
     background:#151210;border:1px solid var(--line);
     transition:border-color .4s ease;
   }
   .work:hover .frame{border-color:var(--accent)}
   /* top-left — large landscape */
-  .work.w1{aspect-ratio:16/11}
+  .work.w1 .frame{aspect-ratio:16/11}
   /* top-right — landscape */
-  .work.w2{aspect-ratio:16/9}
+  .work.w2 .frame{aspect-ratio:16/9}
   /* bottom-left — landscape screen */
-  .work.w3{aspect-ratio:16/9}
+  .work.w3 .frame{aspect-ratio:16/9}
   /* bottom-right — portrait */
-  .work.w4{aspect-ratio:3/4}
+  .work.w4 .frame{aspect-ratio:3/4}
   .work.w4 .frame{box-shadow:0 20px 50px rgba(0,0,0,.4)}
 
   .work img{width:100%;height:100%;object-fit:cover;display:block;
-    transition:transform .6s ease}
+    transition:transform .6s ease;
+    transform:scale(1.001);backface-visibility:hidden} /* same smooth rendering at rest as on hover */
   .work:hover img{transform:scale(1.04)}
+  /* title sits on the picture, over a soft shade */
   .work .cap{
-    position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--fg);
-    background:rgba(0,0,0,.5);padding:3px 8px;backdrop-filter:blur(4px);z-index:2;
+    position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;
+    padding:56px 20px 16px;font-size:clamp(1.05rem,1.8vw,1.45rem);font-weight:500;
+    line-height:1.25;letter-spacing:-.01em;color:#fff;
+    background:linear-gradient(transparent,rgba(10,7,6,.82));
+    transition:opacity .35s ease;
+  }
+  /* with a mouse, show it only on hover or keyboard focus; touch screens always show it */
+  @media(hover:hover){
+    .work .cap{opacity:0}
+    .work:hover .cap,.work:focus-visible .cap{opacity:1}
   }
   .work .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
     color:var(--muted);font-size:13px;letter-spacing:.05em}
   @media(max-width:760px){
+    .works-top{flex-direction:column;gap:26px;margin-bottom:26px}
+    .work.t1,.work.t2{flex:none;width:100%}
     .works-grid{flex-direction:column;gap:26px}
     .works-col{gap:26px}
     .works-col.left,.works-col.right{flex:1}
-    .work.w1,.work.w2,.work.w3{aspect-ratio:16/11}
-    .work.w4{aspect-ratio:3/4}
+    .work.w1 .frame,.work.w2 .frame,.work.w3 .frame{aspect-ratio:16/11}
+    .work.w4 .frame{aspect-ratio:3/4}
   }
 
   /* ---------- PROJECTS INDEX ---------- */
@@ -206,7 +224,7 @@
     .hero-sub{margin-top:18px;padding-top:14px}
     .hero-sub .role{font-size:13px}
     .scroll-cue{font-size:11px}
-    .work .cap{font-size:11px}
+    .work .cap{font-size:1rem;padding:40px 14px 12px}
     .proj{grid-template-columns:34px 1fr;gap:10px;padding:13px 0}
     .proj .title{font-size:1.05rem;line-height:1.25}
     .proj .num{font-size:11px}
@@ -305,6 +323,10 @@
 <!-- SELECTED WORKS -->
 <section id="works">
   <div class="wrap">
+    <div class="works-top">
+      <a href="egoistic.html" class="work t1 reveal"><div class="frame"><img src="Main%20Page/Homepage-01.jpg" alt="Egoistic, installed on a container in front of Kunsthaus Zürich"></div><div class="cap" dir="auto">Egoistic</div></a>
+      <a href="temporary.html" class="work t2 reveal"><div class="frame"><img src="Main%20Page/Homepage-02.jpg" alt="Two screens showing animated drawings on white walls"></div><div class="cap" dir="auto">And why do they want us to feel so temporary?</div></a>
+    </div>
     <div class="works-grid">
       <!-- Inside each .frame: replace the .ph div with <img src="your-image.jpg" alt="..."> -->
       <div class="works-col left">
@@ -328,22 +350,24 @@
 
     <div class="year-block reveal">
       <h3>2026</h3>
-      <a class="proj" href="patrol.html"><span class="num">01</span><span class="title">Patrol</span></a>
-      <a class="proj" href="cold-sweat.html"><span class="num">02</span><span class="title">Cold Sweat</span></a>
-      <a class="proj" href="raha.html"><span class="num">03</span><span class="title" dir="ltr">Raha&nbsp;|&nbsp;<bdi lang="fa">رها</bdi></span></a>
-      <a class="proj" href="tehran.html"><span class="num">04</span><span class="title">Tehran</span></a>
+      <a class="proj" href="temporary.html"><span class="num">01</span><span class="title">And why do they want us to feel so temporary?</span></a>
+      <a class="proj" href="egoistic.html"><span class="num">02</span><span class="title">Egoistic</span></a>
+      <a class="proj" href="patrol.html"><span class="num">03</span><span class="title">Patrol</span></a>
+      <a class="proj" href="cold-sweat.html"><span class="num">04</span><span class="title">Cold Sweat</span></a>
+      <a class="proj" href="raha.html"><span class="num">05</span><span class="title" dir="ltr">Raha&nbsp;|&nbsp;<bdi lang="fa">رها</bdi></span></a>
+      <a class="proj" href="tehran.html"><span class="num">06</span><span class="title">Tehran</span></a>
     </div>
 
     <div class="year-block reveal">
       <h3>2025</h3>
-      <a class="proj" href="it-used-to-be-more-than-just-ruins.html"><span class="num">05</span><span class="title">It used to be more than just ruins, don&rsquo;t forget that</span></a>
-      <a class="proj" href="the-stain.html"><span class="num">06</span><span class="title">The Stain</span></a>
+      <a class="proj" href="it-used-to-be-more-than-just-ruins.html"><span class="num">07</span><span class="title">It used to be more than just ruins, don&rsquo;t forget that</span></a>
+      <a class="proj" href="the-stain.html"><span class="num">08</span><span class="title">The Stain</span></a>
     </div>
 
     <div class="year-block reveal">
       <h3>2024</h3>
-      <a class="proj" href="muted-echoes.html"><span class="num">07</span><span class="title">Muted Echoes</span></a>
-      <a class="proj" href="im-not-gonna-have-nightmares-about-this.html"><span class="num">08</span><span class="title">I&rsquo;m not gonna have nightmares about this.</span></a>
+      <a class="proj" href="muted-echoes.html"><span class="num">09</span><span class="title">Muted Echoes</span></a>
+      <a class="proj" href="im-not-gonna-have-nightmares-about-this.html"><span class="num">10</span><span class="title">I&rsquo;m not gonna have nightmares about this.</span></a>
     </div>
   </div>
 </section>
@@ -356,9 +380,9 @@
       <img src="Main%20Page/portrait.jpg" alt="Sheyda Eshghi">
     </div>
     <div>
-      <p>Sheyda Eshghi (b. 2002) is an Iranian artist based in Zurich, mainly working with animation, video, and installation. Her practice draws on personal and collective memory. It explores space as an emotional landscape shaped by belonging, nostalgia, and loss.</p>
-      <p>She is currently completing an MA in Fine Arts at the Zurich University of the Arts (ZHdK). And she holds a BA in Architecture from the University of Tehran.</p>
-      <a class="about-cta" href="#cv">Full CV ↗</a>
+      <p>Sheyda Eshghi (b. 2002) is an Iranian artist based in Zürich, mainly working with animation, video, and installation. Her practice draws on personal and collective memory. It explores how remembering disrupts the linearity of time, and how images and experiences are reshaped through repetition, recollection and reconstruction.</p>
+      <p>She is currently completing an MA in Fine Arts at the Zürich University of the Arts (ZHdK). She holds a BA in Architecture from the University of Tehran.</p>
+      <a class="about-cta" href="#cv">Full CV</a>
     </div>
   </div>
 </section>
@@ -382,6 +406,8 @@
     <div class="cv-grid reveal">
       <h4>Exhibitions</h4>
       <ul>
+        <li><span>2026</span>Egoistic, public work on the exterior of a container in front of Kunsthaus Zürich presented by Children Action, Zürich</li>
+        <li><span>2026</span>Buy Me, Studio Amos Angeles, Zürich</li>
         <li><span>2026</span>Summer Academy Open Studios, Fortress Hohensalzburg, Salzburg</li>
         <li><span>2026</span>TV Night Video Art Exhibition, Basel</li>
         <li><span>2025</span>Asiagraph CG Art, National Taiwan University of Arts, Taipei</li>
